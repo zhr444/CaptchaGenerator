@@ -22,4 +22,3 @@
 # Файлы с секретами и паролями (БЕЗОПАСНОСТЬ)
 appsettings.json
 appsettings.Development.json
-appsettings.*.json
