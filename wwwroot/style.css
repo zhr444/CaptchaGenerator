@@ -1,0 +1,202 @@
+/* Переменные для ТЕМНОЙ темы (по умолчанию) */
+:root {
+    --bg-color: #121212;
+    --container-bg: #1e1e1e;
+    --text-main: #ffffff;
+    --text-muted: #a0a0a0;
+    --accent: #6200ee;
+    --accent-hover: #7f39fb;
+    --border: #333333;
+    --history-item-bg: #2a2a2a;
+}
+
+/* Переменные для СВЕТЛОЙ темы */
+[data-theme="light"] {
+    --bg-color: #f3f4f6;
+    --container-bg: #ffffff;
+    --text-main: #1f2937;
+    --text-muted: #6b7280;
+    --accent: #4f46e5;
+    --accent-hover: #4338ca;
+    --border: #e5e7eb;
+    --history-item-bg: #f9fafb;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-main);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+    transition: background-color 0.3s, color 0.3s;
+}
+
+.container {
+    background-color: var(--container-bg);
+    padding: 2rem;
+    border-radius: 12px;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.4);
+    width: 100%;
+    max-width: 420px;
+    text-align: center;
+    transition: background-color 0.3s, box-shadow 0.3s;
+}
+
+[data-theme="light"] .container {
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.1);
+}
+
+h1 { margin-top: 0; margin-bottom: 0.5rem; }
+.subtitle { color: var(--text-muted); font-size: 0.9rem; margin-bottom: 2rem; }
+
+/* --- Настройки и часы --- */
+.header-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.5rem;
+}
+
+.settings-controls {
+    display: flex;
+    gap: 0.5rem;
+    align-items: center;
+}
+
+.clock {
+    font-family: monospace;
+    font-size: 1.2rem; /* Увеличенный размер шрифта */
+    font-weight: bold;
+    color: var(--accent);
+    background: rgba(98, 0, 238, 0.1);
+    padding: 0.4rem 0.8rem;
+    border-radius: 6px;
+}
+
+[data-theme="light"] .clock {
+    background: rgba(79, 70, 229, 0.1);
+}
+
+.ui-lang-select {
+    padding: 0.3rem;
+    font-size: 0.85rem;
+    border-radius: 4px;
+    width: auto;
+    cursor: pointer;
+}
+
+.theme-btn {
+    font-size: 1.4rem;
+    padding: 0;
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* --- Основные элементы управления --- */
+.controls { margin-bottom: 1.5rem; text-align: left; }
+.control-group { margin-bottom: 1rem; }
+.control-group label { display: block; margin-bottom: 0.5rem; font-size: 0.95rem; font-weight: 500; }
+
+select, input[type="range"] {
+    width: 100%;
+    padding: 0.6rem;
+    background-color: var(--bg-color);
+    color: var(--text-main);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    outline: none;
+    transition: background-color 0.3s, color 0.3s, border-color 0.3s;
+}
+
+.primary-btn {
+    width: 100%;
+    padding: 0.85rem;
+    background-color: var(--accent);
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s;
+    margin-bottom: 1.5rem;
+}
+.primary-btn:hover { background-color: var(--accent-hover); }
+
+.result-box {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background-color: var(--bg-color);
+    border: 1px solid var(--border);
+    padding: 1rem;
+    border-radius: 6px;
+    font-size: 1.25rem;
+    font-weight: bold;
+    letter-spacing: 2px;
+    transition: background-color 0.3s, border-color 0.3s;
+}
+
+.icon-btn {
+    background: none;
+    border: none;
+    color: var(--text-main);
+    font-size: 1.25rem;
+    cursor: pointer;
+    opacity: 0.7;
+    transition: opacity 0.2s;
+}
+.icon-btn:hover:not(:disabled) { opacity: 1; }
+.icon-btn:disabled { opacity: 0.3; cursor: not-allowed; }
+
+.status-msg { height: 1.5rem; color: #4caf50; font-size: 0.85rem; margin-top: 0.5rem; font-weight: 500;}
+
+/* --- История --- */
+.history-section {
+    margin-top: 1rem;
+    text-align: left;
+    border-top: 1px solid var(--border);
+    padding-top: 1rem;
+    transition: border-color 0.3s;
+}
+
+.history-title {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+}
+
+.history-list {
+    list-style: none;
+    padding: 0;
+    margin: 0.5rem 0 0 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+}
+
+.history-list li {
+    font-size: 1rem;
+    color: var(--text-main);
+    background-color: var(--history-item-bg);
+    padding: 0.6rem 0.8rem;
+    border-radius: 6px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-family: monospace;
+    letter-spacing: 1px;
+    border: 1px solid var(--border);
+    transition: background-color 0.3s, border-color 0.3s, color 0.3s;
+}
+
+.history-list li span {
+    color: var(--text-muted);
+    font-size: 0.75rem;
+    letter-spacing: normal;
+}

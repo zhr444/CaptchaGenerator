@@ -1,0 +1,25 @@
+# Сборка и кэш C#
+[Bb]in/
+[Oo]bj/
+*.user
+*.userosscache
+*.sln.docstates
+
+# Настройки IDE (Visual Studio Code и Visual Studio)
+.vscode/*
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+.vs/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln.xcworkspace
+
+# Mac OS
+.DS_Store
+
+# Файлы с секретами и паролями (БЕЗОПАСНОСТЬ)
+appsettings.json
+appsettings.Development.json
+appsettings.*.json

@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Генератор токенов</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Верхняя панель: настройки и часы -->
+        <div class="header-top">
+            <div id="clockWidget" class="clock">00.00.0000 | 00:00:00</div>
+            <div class="settings-controls">
+                <select id="uiLangSelect" class="ui-lang-select" title="Язык интерфейса">
+                    <option value="ru">🇷🇺 RU</option>
+                    <option value="en">🇬🇧 EN</option>
+                    <option value="zh">🇨🇳 ZH</option>
+                </select>
+                <button id="themeToggle" class="icon-btn theme-btn" title="Сменить тему">☀️</button>
+            </div>
+        </div>
+
+        <h1 data-i18n="title">Генератор кодов</h1>
+        <p class="subtitle" data-i18n="subtitle">Случайные непроизносимые токены без повторений</p>
+
+        <div class="controls">
+            <div class="control-group">
+                <label for="langSelect" data-i18n="langLabel">Язык алфавита базы:</label>
+                <select id="langSelect">
+                    <option value="en">Английский (EN)</option>
+                    <option value="ru">Русский (RU)</option>
+                </select>
+            </div>
+
+            <div class="control-group">
+                <label for="lengthSlider"><span data-i18n="lengthLabel">Длина кода:</span> <span id="lengthValue">8</span></label>
+                <input type="range" id="lengthSlider" min="4" max="15" value="8">
+            </div>
+        </div>
+
+        <button id="generateBtn" class="primary-btn" data-i18n="generateBtn">Сгенерировать</button>
+
+        <div class="result-box">
+            <span id="resultText" data-i18n="placeholder">Здесь появится код</span>
+            <button id="copyBtn" class="icon-btn" title="Скопировать" disabled>📋</button>
+        </div>
+        <div id="statusMessage" class="status-msg"></div>
+
+        <!-- Блок истории -->
+        <div class="history-section">
+            <span class="history-title" data-i18n="historyTitle">История генерации (последние 5):</span>
+            <ul id="historyList" class="history-list">
+                <!-- Здесь будут появляться коды -->
+            </ul>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
